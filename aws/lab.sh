@@ -30,8 +30,25 @@ if [[ ($action == deploy || $action == deploy-tf) && $key_arn != arn:*:secretsma
   exit 2
 fi
 
+native_path() {
+  if [[ ${OSTYPE:-} == msys* || ${OSTYPE:-} == cygwin* ]]; then
+    cygpath -m "$1"
+  else
+    printf '%s\n' "$1"
+  fi
+}
+
 aw() {
-  aws --region "$region" "$@"
+  local argument
+  local -a arguments=()
+  for argument in "$@"; do
+    if [[ $argument == file://* ]]; then
+      argument="file://$(native_path "${argument#file://}")"
+    fi
+    arguments+=("$argument")
+  done
+  # Convert file paths explicitly; preserve AWS names such as /ecs/<lab>.
+  MSYS_NO_PATHCONV=1 aws --region "$region" "${arguments[@]}"
 }
 
 load_cli_state() {
@@ -73,7 +90,7 @@ apply_stack() {
     aw cloudformation wait stack-create-complete --stack-name "$name"
     return
   fi
-  aw cloudformation deploy --stack-name "$name" --template-file "$root/aws/infra.yaml" \
+  aw cloudformation deploy --stack-name "$name" --template-file "$(native_path "$root/aws/infra.yaml")" \
     --capabilities CAPABILITY_IAM --tags course=day16 "day16_owner=$owner" --no-fail-on-empty-changeset \
     "${role_flags[@]+"${role_flags[@]}"}" --parameter-overrides "StudentCidr=$student_cidr" "$@"
 }

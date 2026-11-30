@@ -1,0 +1,5 @@
+Nguon: trich nguyen van cac dong trong anh terminal nguoi hoc cung cap sau deploy.
+Chi trich cac dong khong chua thong tin tai khoan; khong phai log day du.
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+Deployed v1 (sha256:f74330f19f5382e0b4692ef829e7119b5cd7efaad8080d700e47d055dfa7181e). Run aws/lab.sh endpoint to get the task URL.

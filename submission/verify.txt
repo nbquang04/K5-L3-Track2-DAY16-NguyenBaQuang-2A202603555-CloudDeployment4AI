@@ -1,0 +1,3 @@
+Nguồn: chép lại DAY16_SMOKE từ ảnh terminal người học cung cấp. Đây là bản chép từ ảnh, không phải file stdout gốc.
+
+DAY16_SMOKE {"status": "ok", "version": "v1", "model": "openai/gpt-4o-mini", "provider": "openrouter", "request_id": "71ecf521ebdf419281a5dc70c670d63b", "reply": "Theo ghi chú Day 16, triển khai chatbot trên cloud bao gồm các bước sau:\n\n1. **AWS**:\n   - ECR lưu trữ hình ảnh.\n   - ECS lập lịch dịch vụ.\n   - Fargate cung cấp tính toán.\n   - CloudWatch nhận nhật ký.\n\n2. **Google Cloud**:\n   - Artifact Registry lưu trữ hình ảnh.\n   - Cloud Run phục vụ container.\n   - Cloud Logging nhận nhật ký.\n\nVề việc xử lý bí mật, cần cung cấp thông tin xác thực khi container khởi động và giữ giá trị của chúng ra ngoài hình ảnh và nhật ký ứng dụng."}
