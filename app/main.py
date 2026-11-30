@@ -2,6 +2,7 @@ import asyncio
 from contextlib import asynccontextmanager
 import logging
 import os
+from pathlib import Path
 from time import monotonic
 
 from fastapi import FastAPI, HTTPException, Request
@@ -30,7 +31,7 @@ def lookup_lab_topic(topic: str) -> str:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    settings = load_settings()
+    settings = load_settings(Path(__file__).resolve().parents[1] / ".env")
     app.state.provider, app.state.model = model_settings(settings)
     app.state.release = os.environ.get("APP_VERSION", "local")
     model = build_model(app.state.provider, app.state.model, api_key(settings, app.state.provider))

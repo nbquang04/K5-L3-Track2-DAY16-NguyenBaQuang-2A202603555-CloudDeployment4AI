@@ -22,4 +22,5 @@ terraform.rc
 
 # Python local artifacts
 .venv/
+.venv-tools/
 __pycache__/

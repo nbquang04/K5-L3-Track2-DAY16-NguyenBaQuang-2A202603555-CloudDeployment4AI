@@ -34,6 +34,30 @@ python3 app/read_key.py .env >/dev/null && printf 'LLM key configured\n'
 
 Giữ `.env` trên máy cá nhân. Script đưa key vào secret runtime dưới tên `LLM_API_KEY`. Các biến shell cùng tên ghi đè cấu hình trong `.env`. Khi nâng cấp một lab đã có tag image từ bản trước, deploy bằng tag mới để build image hỗ trợ các biến này.
 
+## Chạy local bằng PowerShell trên Windows
+
+Checkout này dùng `LLM_PROVIDER=openrouter`, `LLM_MODEL=openai/gpt-4o-mini`.
+Điền OpenRouter API key vào `LLM_API_KEY` trong `.env` và không commit tệp này.
+Ứng dụng cần Python 3.12. Từ thư mục gốc repo, chạy:
+
+```powershell
+python -m pip install --target .venv-tools uv==0.13.1
+.\.venv-tools\bin\uv.exe sync --project app --locked --no-dev
+.\app\.venv\Scripts\python.exe app\read_key.py .env --settings
+.\app\.venv\Scripts\python.exe app\main.py
+```
+
+Ứng dụng tự đọc `.env` ở gốc repo; biến môi trường shell có độ ưu tiên cao hơn.
+Sau khi điền key và khởi động ứng dụng, mở PowerShell khác để kiểm chứng:
+
+```powershell
+$env:DAY16_SERVICE_URL = 'http://127.0.0.1:8080'
+.\app\.venv\Scripts\python.exe app\smoke.py
+```
+
+Chạy local không cần Docker. Deploy cloud vẫn cần Bash, Docker và phiên đăng nhập
+sandbox tương ứng.
+
 ## Đăng nhập cloud
 
 AWS CLI hoặc gcloud vẫn cần cho nhánh Terraform. Làm theo [cách kết nối Terraform với phiên cloud](GUIDE.md#kết-nối-terraform-với-aws-hoặc-google-cloud) để kiểm tra danh tính trước khi chạy script.
